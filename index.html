@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Midnight Munch by Versha - Fresh momos, pizzas, juicy wraps & more served till late night in Lucknow.">
+    <title>Midnight Munch by Versha • Late Night Cravings</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://via.placeholder.com/32x32/3E2723/fff?text=MM" type="image/x-icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --clr-primary: #060403;
+            --clr-secondary: #A67C00;
+            --clr-bg: #FFF8F0;
+            --clr-dark: #1A1A1A;
+            --clr-light: #FFFFFF;
+            --border-radius-lg: 24px;
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.14);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--clr-dark);
+            background: var(--clr-bg);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+        }
+
+        .logo img {
+            max-height: 55px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: var(--clr-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--clr-secondary);
+        }
+
+        .nav-cta {
+            padding: 0.75rem 1.8rem;
+            background: var(--clr-primary);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            width: 28px;
+            height: 3px;
+            background: var(--clr-primary);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('istockphoto-1073455468-612x612.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(45, 27, 20, 0.75));
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            color: white;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'EB Garamond', serif;
+            font-size: clamp(3.8rem, 9vw, 6.2rem);
+            margin-bottom: 1.2rem;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--clr-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--clr-primary);
+        }
+
+        /* Sections */
+        .section-title {
+            font-family: 'EB Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 3.8rem);
+            text-align: center;
+            color: var(--clr-primary);
+            margin-bottom: 4rem;
+        }
+
+        .highlights {
+            padding: 6rem 0;
+            background: #f9f5eb;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .highlight-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-section {
+            padding: 6rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+        }
+
+        .menu-section,
+        .gallery-section,
+        .social-section {
+            padding: 6rem 0;
+            background: #f9f5eb;
+        }
+
+        .menu-swiper,
+        .gallery-swiper {
+            padding: 10px 0;
+        }
+
+        .menu-card,
+        .gallery-card {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .menu-card img,
+        .gallery-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .special-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .special-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .special-card img {
+            height: 280px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        /* Swiper Controls */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--clr-secondary);
+            background: rgba(255, 255, 255, 0.9);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            box-shadow: var(--shadow-md);
+        }
+
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 18px;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--clr-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Perfect Round Logo - Image Fully Fits */
+        .logo {
+            display: inline-block;
+            width: 68px;
+            /* Outer circle size */
+            height: 68px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+            transition: all 0.4s ease;
+            border: 4px solid #fff;
+            /* Clean white border */
+            background: #fff;
+            flex-shrink: 0;
+            /* Prevents shrinking */
+        }
+
+        .logo:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(166, 124, 0, 0.3);
+        }
+
+        .logo img {
+            width: 100%;
+            /* Image takes full width of circle */
+            height: 100%;
+            /* Image takes full height of circle */
+            object-fit: cover;
+            /* This is the key - makes image fully fit */
+            display: block;
+        }
+
+        /* Mobile adjustment */
+        @media (max-width: 768px) {
+            .logo {
+                width: 58px;
+                height: 58px;
+            }
+        }
+
+        /* Social Icons */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            font-size: 3.2rem;
+            color: #555;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Brand Colors */
+        .social-icon.instagram:hover {
+            color: #E4405F;
+            background: #fff;
+        }
+
+        .social-icon.facebook:hover {
+            color: #1877F2;
+        }
+
+        .social-icon.whatsapp:hover {
+            color: #25D366;
+        }
+
+        .social-icon.youtube:hover {
+            color: #FF0000;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .social-icons {
+                gap: 1.5rem;
+            }
+
+            .social-icon {
+                font-size: 2.8rem;
+                width: 62px;
+                height: 62px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#home" class="logo">
+                <img src="199.jpeg" alt="Midnight Munch Logo">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+            </ul>
+            <a href="#order" class="nav-cta">Order Online</a>
+            <button class="nav-toggle" aria-label="Toggle Menu">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Midnight Munch by Versha</h1>
+            <p>Cravings don't wait. Neither do we.</p>
+            <p style="font-size:1.25rem; max-width:700px; margin:0 auto 2.5rem;">
+                Freshly made momos, crispy pizzas, juicy wraps & more — served with love till late night.
+            </p>
+            <div class="hero-ctas">
+                <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                <a href="#order" class="btn btn-secondary">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="highlights">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Why Choose Us?</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-icon">🍜</div>
+                    <h3>Fresh Ingredients</h3>
+                    <p>Daily fresh ingredients for authentic taste.</p>
+                </div>
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-icon">⚡</div>
+                    <h3>Fast Service</h3>
+                    <p>Quick preparation and delivery.</p>
+                </div>
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-icon">🌙</div>
+                    <h3>Late Night</h3>
+                    <p>Serving till late night for your cravings.</p>
+                </div>
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-icon">❤️</div>
+                    <h3>Made with Love</h3>
+                    <p>Every dish prepared with passion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image" data-aos="fade-right">
+                    <img src="cafe-interior-design.jpg" alt="Our Place" loading="lazy">
+                </div>
+                <div class="about-content" data-aos="fade-left">
+                    <h2 class="section-title">About Midnight Munch</h2>
+                    <p>We serve delicious late-night snacks and meals with fresh ingredients and quick service. From
+                        steaming hot momos to crispy pizzas and flavorful wraps — everything is made fresh when you
+                        order.</p>
+                    <p>Perfect for your midnight cravings in Lucknow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Menu</h2>
+            <div class="menu-categories">
+
+                <div class="category" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Veg food Items</h3>
+                    <div class="menu-swiper swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide menu-card"><img src="veg1.jpg" alt="Soup" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="veg2.jpg" alt="Soup" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="veg3.jpg" alt="Soup" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="veg4.webp" alt="Soup" loading="lazy"></div>
+                            <!-- <div class="swiper-slide menu-card"><img src="WhatsApp Image 2026-04-08 at 2.35.59 PM.jpeg"
+                                    alt="Soup" loading="lazy"></div> -->
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+                <!-- Food Items -->
+                <div class="category" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Food Items</h3>
+                    <div class="menu-swiper swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide menu-card"><img src="10.jpeg" alt="Dish" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="6.jpeg" alt="Dish" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="7.jpeg" alt="Dish" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="8.jpeg" alt="Dish" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="WhatsApp Image 2026-04-08 at 2.35.59 PM.jpeg"
+                                    alt="Dish" loading="lazy"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+
+                <!-- Momos -->
+                <div class="category" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Momos</h3>
+                    <div class="menu-swiper swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide menu-card"><img src="momo.jpeg" alt="Momos" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="momo1.jpeg" alt="Momos" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="k.jpeg" alt="Momos" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="momo.jpeg" alt="Momos" loading="lazy"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+
+                <!-- Pizza -->
+                <div class="category" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Pizza</h3>
+                    <div class="menu-swiper swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide menu-card"><img src="chiken.jpg" alt="Pizza" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="mushroom.jpg" alt="Pizza" loading="lazy">
+                            </div>
+                            <div class="swiper-slide menu-card"><img src="pizza.jpeg" alt="Pizza" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="veg.jpg" alt="Pizza" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="chiken.jpg" alt="Pizza" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+
+                <!-- Jumbo Wraps -->
+                <div class="category" data-aos="fade-up" data-aos-delay="400">
+                    <h3>Jumbo Wraps</h3>
+                    <div class="menu-swiper swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide menu-card"><img src="wrap 1.jpg" alt="Wrap" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="wrap.png" alt="Wrap" loading="lazy"></div>
+                            <div class="swiper-slide menu-card"><img src="wrap 3.webp" alt="Wrap" loading="lazy"></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Online -->
+        <div id="order" style="text-align:center; margin: 5rem 0;">
+            <h3 style="font-size:2rem; margin-bottom:1.5rem;">Order Online</h3>
+            <a href="https://www.swiggy.com/direct/brand/757922?source=swiggy-direct&subSource=generic" target="_blank"
+                class="btn btn-primary" style="background:#FC8019; color:white; font-size:1.1rem;">Order on Swiggy</a>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="special-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Best Sellers</h2>
+            <div class="special-grid">
+                <div class="special-card" data-aos="fade-up">
+                    <img src="best.jpeg" alt="Paneer Butter Masala" loading="lazy">
+                    <div style="padding:1.5rem;">
+                        <h3>Paneer Butter Masala + Lachha Paratha</h3>
+                        <p style="margin:10px 0; font-weight:600;">₹189</p>
+                    </div>
+                </div>
+                <div class="special-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="WhatsApp Image 2026-04-08 at 2.35.52 PM.jpeg" alt="Butter Chicken" loading="lazy">
+                    <div style="padding:1.5rem;">
+                        <h3>Butter Chicken + Lachha Paratha</h3>
+                        <p style="margin:10px 0; font-weight:600;">₹199</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Moments</h2>
+            <div class="gallery-swiper swiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide gallery-card"><img src="11.jpeg" alt="Moment" loading="lazy"></div>
+                    <div class="swiper-slide gallery-card"><img src="12.jpeg" alt="Moment" loading="lazy"></div>
+                    <div class="swiper-slide gallery-card"><img src="14.jpeg" alt="Moment" loading="lazy"></div>
+                    <!-- Add more images or videos as needed -->
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">What Our Customers Say</h2>
+            <div class="testimonials-swiper swiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card"
+                            style="background:white; padding:2rem; border-radius:20px; box-shadow:var(--shadow-md); text-align:center;">
+                            <div class="stars" style="color:#FFD700; font-size:1.8rem;">★★★★★</div>
+                            <p>"The ambiance and food are unmatched! Perfect spot for work or relaxation."</p>
+                            <cite>- Krish S.</cite>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card"
+                            style="background:white; padding:2rem; border-radius:20px; box-shadow:var(--shadow-md); text-align:center;">
+                            <div class="stars" style="color:#FFD700; font-size:1.8rem;">★★★★★</div>
+                            <p>"Best delicious food in town. Fresh ingredients make all the difference."</p>
+                            <cite>- Himanshu K.</cite>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card"
+                            style="background:white; padding:2rem; border-radius:20px; box-shadow:var(--shadow-md); text-align:center;">
+                            <div class="stars" style="color:#FFD700; font-size:1.8rem;">★★★★☆</div>
+                            <p>"Best vibe and quick service. Will be back for the food!"</p>
+                            <cite>- Lalit R.</cite>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social -->
+    <!-- Social -->
+    <section id="social" class="social-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Follow Us</h2>
+
+            <div class="social-icons" style="text-align:center; margin-top: 2.5rem;">
+                <a href="https://www.instagram.com/midnightmunchbyversha1313/?hl=en" target="_blank"
+                    class="social-icon instagram" aria-label="Follow us on Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/yourpage" target="_blank" class="social-icon facebook"
+                    aria-label="Follow us on Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://wa.me/919870302642" target="_blank" class="social-icon whatsapp"
+                    aria-label="Chat with us on WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <!-- Add more as needed -->
+                <!-- 
+            <a href="#" target="_blank" class="social-icon youtube" aria-label="Watch us on YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            -->
+            </div>
+
+            <p style="text-align:center; margin-top: 1.5rem; opacity: 0.8;">
+                Stay updated with latest offers, new menu items & behind-the-scenes!
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA / Contact -->
+    <section id="contact" style="background:#060403; color:white; padding:5rem 0; text-align:center;">
+        <div class="container">
+            <h2 class="section-title" style="color:white;">Ready for Midnight Munch?</h2>
+            <p style="font-size:1.3rem; max-width:700px; margin:0 auto 2rem;">Fresh food delivered fast. Order now!</p>
+            <a href="#order" class="btn btn-primary" style="background:white; color:#060403; font-size:1.2rem;">Order
+                Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background:#060403; color:#ccc; padding:3rem 0 1.5rem; text-align:center;">
+        <div class="container">
+            <p><strong>Midnight Munch by Versha</strong></p>
+            <p>West Delhi</p>
+            <p>+91 98703 02642</p>
+            <p style="margin-top:2rem; opacity:0.7;">© 2026 Midnight Munch. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 1000, once: true, offset: 100 });
+
+            // Mobile Menu
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', () => {
+                    const isActive = navMenu.classList.toggle('active');
+                    navToggle.setAttribute('aria-expanded', isActive);
+                });
+            }
+
+            // Close menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => navMenu.classList.remove('active'));
+            });
+
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 150) current = section.getAttribute('id');
+                });
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+                });
+            });
+
+            // Initialize Swipers
+            // Menu Swipers
+            document.querySelectorAll('.menu-swiper').forEach(el => {
+                new Swiper(el, {
+                    loop: true,
+                    autoplay: { delay: 3500, disableOnInteraction: false },
+                    speed: 800,
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                    pagination: { el: el.querySelector('.swiper-pagination'), clickable: true },
+                    navigation: {
+                        nextEl: el.querySelector('.swiper-button-next'),
+                        prevEl: el.querySelector('.swiper-button-prev')
+                    },
+                    breakpoints: {
+                        640: { slidesPerView: 2 },
+                        1024: { slidesPerView: 3 }
+                    }
+                });
+            });
+
+            // Gallery Swiper
+            new Swiper('.gallery-swiper', {
+                loop: true,
+                autoplay: { delay: 4000, disableOnInteraction: false },
+                speed: 900,
+                slidesPerView: 1,
+                spaceBetween: 20,
+                pagination: { el: '.gallery-swiper .swiper-pagination', clickable: true },
+                navigation: {
+                    nextEl: '.gallery-swiper .swiper-button-next',
+                    prevEl: '.gallery-swiper .swiper-button-prev'
+                },
+                breakpoints: {
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 }
+                }
+            });
+
+            // Testimonials Swiper
+            new Swiper('.testimonials-swiper', {
+                loop: true,
+                autoplay: { delay: 5000, disableOnInteraction: false },
+                speed: 800,
+                slidesPerView: 1,
+                spaceBetween: 30,
+                pagination: { el: '.testimonials-swiper .swiper-pagination', clickable: true },
+                breakpoints: {
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
